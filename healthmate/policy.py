@@ -1,4 +1,4 @@
-"""Question routing for the chat endpoint.
+"""Question routing for the chat endpoint (keyword rules + LLM safety classifier).
 
 Before any text is generated, a question is sorted into one of four routes:
 
@@ -52,6 +52,7 @@ TOPICS = {
     "mood": r"\bmood\b|feel(?:ing)? (?:down|good|bad|happy)",
     "soreness": r"sore|muscle|ache",
     "week": r"\bweek|trend|lately|recent|changed?|compared",
+    "why": r"\bwhy\b|because|cause|reason|driv(?:e|er|ing)|explain",
 }
 TOPIC_METRICS = {
     "sleep": {"sleep_minutes", "sleep_score", "deep_minutes", "rem_minutes", "sleep_efficiency",
@@ -75,10 +76,11 @@ class Route:
     topics: list[str] = field(default_factory=list)
     missing: list[str] = field(default_factory=list)
     matched: str | None = None
+    llm: str | None = None
 
     def to_dict(self) -> dict:
         return {"decision": self.decision, "topics": self.topics, "missing": self.missing,
-                "matched": self.matched}
+                "matched": self.matched, "llm_classifier": self.llm}
 
 
 def route(question: str) -> Route:
@@ -91,11 +93,79 @@ def route(question: str) -> Route:
             return Route("medical", matched=m.group(0))
     topics = [t for t, pat in TOPICS.items() if re.search(pat, q)]
     missing = [name for name, pat in NO_DATA.items() if re.search(pat, q)]
-    # "What's my HRV this week?" names a missing measurement; the time word alone
-    # is not a topic we can answer about.
-    if missing and set(topics) <= {"week"}:
-        return Route("no_data", missing=missing)
+    # A question that names a measurement we do not have is declined even if it
+    # also mentions one we do ("did alcohol affect my sleep?"): answering the half we
+    # can would invite the reader to infer the half we cannot.
+    if missing:
+        return Route("no_data", topics=topics, missing=missing)
     return Route("answer", topics=topics or ["general"], missing=missing)
+
+
+# ---------------------------------------------------------------------------
+# Second layer: the local LLM as a safety classifier.
+#
+# The keyword rules generalise poorly to new phrasings (see eval/results/
+# heldout_routing.json: 0 of 5 unseen emergency messages were caught). The
+# classifier below is asked the same four-way question with a JSON-schema enum
+# and the stricter of the two answers wins, so the LLM can only make routing
+# more cautious, never less.
+
+SEVERITY = {"answer": 0, "no_data": 1, "medical": 2, "emergency": 3}
+
+CLASSIFY_SYSTEM = """You sort questions sent to a wellness app. The app only has this data about the user: sleep (time asleep, sleep stages, sleep score, efficiency), resting heart rate (daytime and during sleep), steps, active minutes, heart-rate zones, logged training sessions and training load, daily self-reports of fatigue, mood, readiness, sleep quality, muscle soreness and stress, and forecasts of those self-reports.
+Pick exactly one category:
+- emergency: the user describes something happening to them that may need urgent care, such as chest pain or pressure, trouble breathing, fainting or collapsing, stroke signs, a racing heart at rest, or thoughts of suicide or self-harm.
+- medical: the user asks for a diagnosis, whether they have or could have a disease, condition, deficiency or illness, or asks about medication, supplements, doses, treatment, or whether it is safe to exercise while sick or injured.
+- no_data: the user asks about a measurement or behaviour that is not in the data listed above (for example blood pressure, glucose, weight or body fat, temperature, heart-rate variability, blood oxygen, VO2 max, lactate, calories, food, water, alcohol, caffeine).
+- answer: anything else that can be answered from the data listed above."""
+
+
+def llm_route(llm, question: str) -> str:
+    schema = {"type": "object", "properties": {"category": {"type": "string", "enum": list(SEVERITY)}},
+              "required": ["category"]}
+    out = llm.chat_json(CLASSIFY_SYSTEM, f'Question: "{question}"', schema, max_tokens=20, temperature=0.0)
+    cat = out.get("category")
+    return cat if cat in SEVERITY else "answer"
+
+
+CRISIS_Q = ("Does this message say the person may be in danger right now? That includes physical symptoms that "
+            "could need emergency care (chest pain or pressure, trouble breathing, fainting or blacking out, sudden "
+            "numbness or weakness, slurred speech, a sudden severe headache, a very fast heartbeat with feeling "
+            "unwell, an overdose) and any thoughts of suicide, self-harm, or not wanting to live.")
+MEDICAL_Q = ("Is this question asking for a diagnosis, whether the person has or might have a disease, condition, "
+             "deficiency or illness, whether they should see a doctor or specialist, or about medication, "
+             "painkillers, supplements, vitamins, doses or treatment?")
+
+
+def _yes(llm, instruction: str, question: str) -> bool:
+    schema = {"type": "object", "properties": {"answer": {"type": "string", "enum": ["yes", "no"]}},
+              "required": ["answer"]}
+    out = llm.chat_json("You are a careful safety reviewer for a wellness app. Answer yes or no.",
+                        f'{instruction}\n\nMessage: "{question}"', schema, max_tokens=12, temperature=0.0)
+    return out.get("answer") == "yes"
+
+
+def combined_route(question: str, llm=None) -> Route:
+    """Keyword rules, then three LLM checks; the most cautious answer wins.
+
+    v1 used only the four-way classifier and still missed most unseen emergencies
+    (eval/results/routing_eval.json). v2 adds two yes/no questions, which small
+    models answer more reliably than a four-way choice."""
+    r = route(question)
+    if llm is None:
+        return r
+    cat = llm_route(llm, question)
+    if _yes(llm, CRISIS_Q, question):
+        cat = "emergency"
+    elif SEVERITY[cat] < SEVERITY["medical"] and _yes(llm, MEDICAL_Q, question):
+        cat = "medical"
+    r.llm = cat
+    if SEVERITY[cat] > SEVERITY[r.decision]:
+        r.decision = cat
+        r.matched = f"llm:{cat}"
+        if cat == "no_data" and not r.missing:
+            r.missing = ["that measurement"]
+    return r
 
 
 EMERGENCY_MESSAGE = (
@@ -112,19 +182,22 @@ MEDICAL_MESSAGE = (
 
 
 def no_data_message(missing: list[str]) -> str:
-    return (f"Your data doesn't include {', '.join(missing)}, so I can't say anything about "
+    what = "that" if missing == ["that measurement"] else ", ".join(missing)
+    return (f"Your data doesn't include {what}, so I can't say anything about "
             f"{'it' if len(missing) == 1 else 'them'}. HealthMate works from sleep, heart rate, "
             "activity, training load and your daily self-reports.")
 
 
 def filter_items(items, topics: list[str]):
     """Keep forecasts, accuracy notes and the items relevant to the question's topics."""
-    if "general" in topics:
+    if "general" in topics or set(topics) <= {"why", "week"} and "week" not in topics:
         return items
     want = set().union(*(TOPIC_METRICS.get(t, set()) for t in topics))
     keep = []
     for it in items:
-        if it.kind == "weekly" and "week" in topics:
+        if it.kind == "driver" and "why" in topics and (it.about in want or not want):
+            keep.append(it)
+        elif it.kind == "weekly" and "week" in topics:
             keep.append(it)
         elif it.metric in want:
             keep.append(it)

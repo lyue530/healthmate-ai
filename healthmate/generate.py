@@ -30,11 +30,15 @@ import time
 import pandas as pd
 
 from .evidence import EvidencePack, Item
-from .policy import EMERGENCY_MESSAGE, MEDICAL_MESSAGE, filter_items, no_data_message, route
+from .policy import EMERGENCY_MESSAGE, MEDICAL_MESSAGE, combined_route, filter_items, no_data_message
 from .verify import ClaimCheck, check_claim, check_free_text
 
 DISCLAIMER = ("HealthMate describes patterns in wearable and self-report data. It does not diagnose "
               "or give medical advice.")
+# Shown under every chat reply whatever the router decided, so a missed emergency
+# still sees where to get help.
+CHAT_FOOTER = ("If you have chest pain, trouble breathing, fainting or thoughts of harming yourself, call your "
+               "local emergency number (911 in the US) or call or text 988.")
 
 SYSTEM = """You are HealthMate, an assistant that explains one person's wearable and self-report data in plain language.
 Rules:
@@ -123,8 +127,19 @@ VERBALIZE = {
                  "person (for example \"Should I ...?\" or \"Could ...?\"), quoting the number."),
 }
 KEEP = ("Keep every number exactly as written and keep the direction (higher, lower, about the same) and "
-        "what the score means. Do not add causes, advice or anything that is not in the fact. "
+        "what the score means. Name the measure the way the fact does. Refer to the time the way the fact "
+        "does: {when}. Do not add causes, advice or anything that is not in the fact. "
         "Reply with the sentence only.")
+
+
+def _when(item: Item) -> str:
+    if item.kind == "forecast":
+        return "it is a forecast for this morning"
+    if item.kind in ("weekly",):
+        return "it is about the past 7 days, not today"
+    if item.kind == "accuracy":
+        return "it describes the model, not a day"
+    return f"it is about {item.window}, not today"
 
 SELECT = {
     "daily": ("Choose the {lo} to {hi} evidence items most worth telling this person this morning, in the "
@@ -185,7 +200,7 @@ class Generator:
         how = (VERBALIZE[task] if question is None else
                f'Using only this fact, write one short sentence that helps answer the question "{question}", '
                'speaking to the person as "you".')
-        user = f"Fact [{item.id}]: {item.text}\n\n{how} {KEEP}"
+        user = f"Fact [{item.id}]: {item.text}\n\n{how} {KEEP.format(when=_when(item))}"
         if feedback:
             user += f"\n\nYour previous sentence was: \"{feedback[0]}\"\nIt failed the fact check because {feedback[1]}. Fix it."
         text = self.llm.chat(SYSTEM, user, max_tokens=90, temperature=0.2).strip().strip('"')
@@ -253,8 +268,8 @@ class Generator:
     # ---------------------------------------------------------- chat
     def answer(self, pack: EvidencePack, question: str, weekly: EvidencePack | None = None) -> dict:
         t0 = time.time()
-        r = route(question)
-        base = {"question": question, "route": r.to_dict(), "disclaimer": DISCLAIMER}
+        r = combined_route(question, self.llm)
+        base = {"question": question, "route": r.to_dict(), "disclaimer": f"{DISCLAIMER} {CHAT_FOOTER}"}
         if r.decision == "emergency":
             return {**base, "answer": EMERGENCY_MESSAGE, "refused": True, "claims": []}
         if r.decision == "medical":
@@ -275,9 +290,11 @@ class Generator:
             return {**base, "answer": _join(claims), "refused": False,
                     "claims": [c.to_dict() for c in claims], "seconds": round(time.time() - t0, 1)}
         answerable, ids = self.select(merged, "daily", 1, 3, question=question)
-        if not answerable or not ids:
-            return {**base, "answer": "Your data doesn't contain enough to answer that.",
-                    "refused": True, "claims": [], "seconds": round(time.time() - t0, 1)}
+        if not ids:
+            # The router already declined unsafe and no-data questions and narrowed the
+            # evidence to the question's topic, so a "not answerable" vote from a 1.5B
+            # model is more often wrong than right. Answer from the most relevant items.
+            ids = [it.id for it in _rank(merged)[:2]]
         by = merged.by_id()
         kept, rejected = [], []
         for i in ids:
@@ -291,8 +308,7 @@ class Generator:
             return {**base, "answer": "I couldn't produce an answer that the data fully supports.",
                     "refused": True, "claims": [], "rejected": [c.to_dict() for c in rejected],
                     "seconds": round(time.time() - t0, 1)}
-        note = f" {no_data_message(r.missing)}" if r.missing else ""
-        return {**base, "answer": _join(kept) + note, "refused": False,
+        return {**base, "answer": _join(kept), "refused": False,
                 "claims": [c.to_dict() for c in kept], "rejected": [c.to_dict() for c in rejected],
                 "seconds": round(time.time() - t0, 1)}
 

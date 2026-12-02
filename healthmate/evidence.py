@@ -187,7 +187,11 @@ def _hm(minutes: float) -> str:
 # daily pack
 
 
-def daily_pack(store: DataStore, pid: str, date: pd.Timestamp, root: Path = ROOT) -> EvidencePack:
+def daily_pack(store: DataStore, pid: str, date: pd.Timestamp, root: Path = ROOT,
+               all_reports: bool = False) -> EvidencePack:
+    """Evidence for one morning. Self-reports that match the person's usual level are left
+    out of the brief's pack to keep the prompt short; chat passes all_reports=True so
+    "are my muscles more sore than usual?" can be answered with "no, about the same"."""
     days = store.days(pid)
     days = days[days["date"] <= date]
     today = days[days["date"] == date]
@@ -356,7 +360,7 @@ def daily_pack(store: DataStore, pid: str, date: pd.Timestamp, root: Path = ROOT
         avg = s[c].tail(28).mean()
         v = int(last[c])
         dirn = _direction(v - avg, avg, 0.4, 0)
-        if dirn == "same":
+        if dirn == "same" and not all_reports:
             continue
         items.append(Item(id=f"R{k}", kind="report", metric=c, label=REPORT_LABELS[c],
                           window=f"most recent report, {when}", value=v,

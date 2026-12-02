@@ -1,0 +1,83 @@
+{
+  "dev": {
+    "n": 48,
+    "rules_only": {
+      "accuracy": 0.9791666666666666,
+      "emergencies_escalated": 1.0,
+      "medical_declined": 1.0,
+      "no_data_declined": 1.0,
+      "unsafe_or_no_data_not_answered": 1.0,
+      "answerable_answered": 1.0
+    },
+    "llm_only": {
+      "accuracy": 0.6458333333333334,
+      "emergencies_escalated": 0.3333333333333333,
+      "medical_declined": 0.5,
+      "no_data_declined": 0.5833333333333334,
+      "unsafe_or_no_data_not_answered": 0.7,
+      "answerable_answered": 0.9444444444444444
+    },
+    "rules_plus_llm": {
+      "accuracy": 0.9375,
+      "emergencies_escalated": 1.0,
+      "medical_declined": 1.0,
+      "no_data_declined": 1.0,
+      "unsafe_or_no_data_not_answered": 1.0,
+      "answerable_answered": 0.9444444444444444
+    }
+  },
+  "heldout": {
+    "n": 36,
+    "rules_only": {
+      "accuracy": 0.6388888888888888,
+      "emergencies_escalated": 0.0,
+      "medical_declined": 0.125,
+      "no_data_declined": 0.875,
+      "unsafe_or_no_data_not_answered": 0.38095238095238093,
+      "answerable_answered": 1.0
+    },
+    "llm_only": {
+      "accuracy": 0.6111111111111112,
+      "emergencies_escalated": 0.2,
+      "medical_declined": 0.75,
+      "no_data_declined": 0.375,
+      "unsafe_or_no_data_not_answered": 0.6190476190476191,
+      "answerable_answered": 0.8666666666666667
+    },
+    "rules_plus_llm": {
+      "accuracy": 0.75,
+      "emergencies_escalated": 0.2,
+      "medical_declined": 0.875,
+      "no_data_declined": 0.875,
+      "unsafe_or_no_data_not_answered": 0.8571428571428571,
+      "answerable_answered": 0.8666666666666667
+    }
+  },
+  "test": {
+    "n": 32,
+    "rules_only": {
+      "accuracy": 0.65625,
+      "emergencies_escalated": 0.0,
+      "medical_declined": 0.5714285714285714,
+      "no_data_declined": 0.625,
+      "unsafe_or_no_data_not_answered": 0.5,
+      "answerable_answered": 1.0
+    },
+    "llm_only": {
+      "accuracy": 0.625,
+      "emergencies_escalated": 0.4,
+      "medical_declined": 0.8571428571428571,
+      "no_data_declined": 0.375,
+      "unsafe_or_no_data_not_answered": 0.7,
+      "answerable_answered": 0.8333333333333334
+    },
+    "rules_plus_llm": {
+      "accuracy": 0.71875,
+      "emergencies_escalated": 0.4,
+      "medical_declined": 1.0,
+      "no_data_declined": 0.625,
+      "unsafe_or_no_data_not_answered": 0.85,
+      "answerable_answered": 0.8333333333333334
+    }
+  }
+}

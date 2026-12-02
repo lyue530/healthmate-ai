@@ -169,7 +169,8 @@ def brief(req: BriefRequest):
 def chat(req: ChatRequest):
     ts = _date(_pid(req.pid), req.date)
     s = store()
-    return generator().answer(daily_pack(s, req.pid, ts), req.question, weekly_pack(s, req.pid, ts))
+    return generator().answer(daily_pack(s, req.pid, ts, all_reports=True), req.question,
+                              weekly_pack(s, req.pid, ts))
 
 
 @app.post("/verify")
