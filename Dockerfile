@@ -11,7 +11,14 @@ WORKDIR /code
 
 # Dependencies first so code edits do not trigger a rebuild of llama.cpp.
 COPY pyproject.toml uv.lock README.md /code/
-RUN uv sync --frozen --no-dev --no-install-project
+# On x86 build llama.cpp for a portable AVX2 baseline instead of "native": a native
+# build can emit AVX-512/AMX instructions that some hosts and container sandboxes
+# do not allow at run time (the process then dies with SIGILL on the first prompt).
+ARG TARGETARCH
+RUN if [ "$TARGETARCH" = "amd64" ]; then \
+      export CMAKE_ARGS="-DGGML_NATIVE=OFF -DGGML_AVX=ON -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON"; \
+    fi; \
+    uv sync --frozen --no-dev --no-install-project
 
 # Bake the local LLM into the image so the container never needs network access.
 COPY scripts/download_model.py /code/scripts/download_model.py
