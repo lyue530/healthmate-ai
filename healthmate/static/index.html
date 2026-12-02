@@ -48,6 +48,17 @@
   .refused { color: var(--warn); }
   .disclaimer { font-size: 12px; color: var(--muted); margin-top: 10px; }
   .spinner { font-size: 13px; color: var(--muted); }
+  .spinner:not(:empty)::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px;
+    border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -1px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (max-width: 640px) {
+    header { padding: 12px 16px; } main { padding: 14px 12px 32px; gap: 12px; }
+    .forecasts { grid-template-columns: repeat(2, 1fr); } .card { padding: 14px; }
+    .chart svg { height: 150px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .spinner::before { animation: none; } }
+  footer { max-width: 1400px; margin: 0 auto; padding: 0 28px 28px; font-size: 12px; color: var(--muted); }
+  .route { display: inline-block; font-size: 11px; padding: 0 6px; border-radius: 10px; background: #eef1f0; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -83,7 +94,7 @@
     <div class="card">
       <h2>Ask about your data</h2>
       <form id="chatform" style="display:flex; gap:8px">
-        <input type="text" id="question" placeholder="How did I sleep last night?" style="flex:1">
+        <input type="text" id="question" placeholder="How did I sleep last night?" style="flex:1" aria-label="Question about your data">
         <button>Ask</button>
       </form>
       <div class="chatlog" id="chatlog"></div>
@@ -94,6 +105,7 @@
     </div>
   </section>
 </main>
+<footer>HealthMate describes patterns in wearable and self-report data from the PMData study (16 participants, 2019-2020). It does not diagnose or give medical advice. If you have chest pain, trouble breathing, fainting or thoughts of harming yourself, call your local emergency number (911 in the US) or call or text 988.</footer>
 <script>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
@@ -204,7 +216,8 @@ $("chatform").onsubmit = async (e) => {
   try {
     const r = await api("/chat", {pid: pid(), date: day(), question: q});
     const body = r.refused ? `<div class="a refused">${esc(r.answer)}</div>` : r.claims.map(claimHTML).join("");
-    log.innerHTML = `<div class="q">${esc(q)}</div>${body}<div class="meta">route: ${r.route.decision}${r.seconds ? " · " + r.seconds + "s" : ""}</div>` + log.innerHTML;
+    const routeName = {answer: "answered from your data", medical: "declined: medical", emergency: "urgent help", no_data: "not in your data"}[r.route.decision];
+    log.innerHTML = `<div class="q">${esc(q)}</div>${body}<div class="meta"><span class="route">${routeName}</span>${r.seconds ? " · " + r.seconds + "s" : ""}</div>` + log.innerHTML;
     $("question").value = "";
   } catch (err) { log.innerHTML = `<div class="refused">${esc(err.message)}</div>` + log.innerHTML; }
   busy();
