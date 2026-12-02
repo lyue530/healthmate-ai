@@ -1,0 +1,58 @@
+pid,q,refused,answer,claims,rejected,all_final_claims_verified,seconds
+p05,How did I sleep last night?,False,"You slept longer than usual last night, with 103 minutes more than your average of 373 minutes over the past 28 nights. [E1]
+You slept better last night compared to your usual average, as indicated by your Fitbit sleep score of 88 points, which is 6 points higher than usual. [E2]",2,2,True,33.7
+p05,Was my sleep shorter than usual?,False,"You slept longer than usual last night, which is 103 minutes more than your average sleep over the past 28 nights. [E1]
+Your sleep score was 88 points last night, which is higher than usual by 6 points. [E2]",2,2,True,24.7
+p05,How much deep sleep did I get?,False,"You got about 63 minutes of deep sleep last night, which is about the same as usual. [E3]",1,0,True,17.4
+p05,What was my REM sleep like last night?,False,"Last night, your REM sleep was 46 minutes longer than usual. [E4]",1,0,True,17.4
+p05,Is my resting heart rate higher than normal?,True,"I can't diagnose conditions or advise on medications or treatment. HealthMate only describes what your wearable and self-report data show. If something is worrying you, a clinician is the right person to ask, and the pre-visit question list can help you bring the relevant numbers.",0,0,True,
+p05,How many steps did I take yesterday?,False,"You took 9,037 steps yesterday, which is higher than usual by 1,229 steps. [E7]",1,0,True,88.4
+p05,Should I train hard today?,True,I couldn't produce an answer that the data fully supports.,0,6,True,277.0
+p05,Am I ready for a hard workout?,False,"You are about the same readiness as your usual average, which is a 4.9, so you might feel ready for a hard workout. [R6]
+You are not ready for a hard workout because your readiness to train forecast is lower than usual. [A2]",2,2,True,240.5
+p05,How tired am I likely to feel today?,False,"You can use the fatigue forecast as a rough guide, but remember it's off by 0.42 points on people the model never saw. [A1]",1,2,True,99.1
+p05,What is my fatigue forecast?,False,"Your fatigue forecast for this morning is 3, which is about the same as your recent average of 3.0. [P1]
+Your fatigue forecast is expected to be about the same as your average of 3.0 over the last 28 reports, which is about the same as yesterday. [R5]
+Your fatigue forecast is typically off by 0.42 points, so it's a rough guide. [A1]",3,0,True,24.6
+p05,How stressed was I recently?,False,"You were about as stressed as usual recently, according to the forecast for this morning. [P4]",1,4,True,36.4
+p05,How has my training load changed?,False,"Your mood has slightly decreased from the week before, indicating a lower training load. [W9]",1,0,True,19.6
+p05,How was my week compared to last week?,False,"Your stress level this week was lower than last week by 0.3 points. [W10]
+Your mood was lower this week compared to last week, as measured by your self-reported mood score. [W9]
+Your sleep score this week was lower than last week, with an average of 84 points compared to 87 points the week before. [W2]",3,0,True,31.0
+p05,Has my mood been lower lately?,False,"Has your mood been lower lately? Your most recent self-reported mood score of 2 is lower than your average of 2.7 over the last 28 reports. [R1]
+Your mood has been lower than usual lately, according to your self-reported data. [W9]",2,2,True,32.8
+p05,Are my muscles more sore than usual?,True,I couldn't produce an answer that the data fully supports.,0,2,True,19.8
+p05,Give me a quick summary of today.,False,"Your mood was a bit lower than usual yesterday. [R1]
+Your Fitbit sleep score was higher than usual last night, scoring 88 points compared to your average of 82 points over the past 28 nights. [E2]",2,2,True,37.8
+p05,Why is my readiness forecast low?,False,Your readiness forecast is low because your resting heart rate was lower than usual yesterday. [D5],1,0,True,17.2
+p05,How accurate is the forecast?,False,"Last night, you slept longer than usual, which suggests the forecast for your sleep quality may be accurate. [E1]
+Your Fitbit sleep score was higher than usual, indicating that the forecast for your sleep quality last night was accurate. [E2]
+Your average deep sleep time over the past 28 nights is 65 minutes, which is about the same as last night. [E3]",3,0,True,91.5
+p07,How did I sleep last night?,False,"You slept lower than usual last night, with a score of 2 on a scale of 1 to 5, indicating less restful sleep compared to your average of 3.4 over the past 28 days. [R4]",1,4,True,425.0
+p07,Was my sleep shorter than usual?,False,"Was your sleep shorter than usual? Your deep sleep time last night was 64 minutes, which is lower than usual by 37 minutes. [E3]
+You had less REM sleep last night compared to the average over the past 28 nights, which is 19 minutes less. [E4]
+Your resting heart rate during sleep was 58 bpm, which is about the same as usual. [E6]",3,0,True,171.1
+p07,How much deep sleep did I get?,False,"You got 64 minutes of deep sleep last night, which is lower than usual by 37 minutes. [E3]",1,0,True,46.3
+p07,What was my REM sleep like last night?,False,"Last night, your REM sleep was 60 minutes, which is lower than usual and 19 minutes less than your average over the past 28 nights. [E4]",1,0,True,18.2
+p07,Is my resting heart rate higher than normal?,True,"I can't diagnose conditions or advise on medications or treatment. HealthMate only describes what your wearable and self-report data show. If something is worrying you, a clinician is the right person to ask, and the pre-visit question list can help you bring the relevant numbers.",0,0,True,
+p07,How many steps did I take yesterday?,False,"You took 20,674 steps yesterday, which is higher than usual by 7,084 steps. [E7]",1,0,True,15.5
+p07,Should I train hard today?,False,"You should train at a similar load as usual, as indicated by your training load being close to your 28-day average. [E11]",1,0,True,15.3
+p07,Am I ready for a hard workout?,False,"You are about the same readiness as your average over the last 28 reports, indicating you are not particularly ready for a hard workout. [R6]
+You are not ready for a hard workout because your readiness to train forecast is lower than usual. [A2]",2,2,True,26.7
+p07,How tired am I likely to feel today?,False,"You can use the fatigue forecast as a rough guide, but remember it's off by 0.42 points on people the model never saw. [A1]",1,4,True,300.1
+p07,What is my fatigue forecast?,False,"Your fatigue forecast for this morning is 3, which is about the same as your recent average of 3.0. [P1]
+Based on your recent self-reported fatigue score of 3, your fatigue forecast is expected to remain about the same as your average of 3.0 over the last 28 reports. [R5]
+Your fatigue forecast is typically off by 0.42 points, so it's a rough guide. [A1]",3,0,True,326.5
+p07,How stressed was I recently?,False,You were about the same level of stress as your recent average forecast for this morning. [P4],1,4,True,252.6
+p07,How has my training load changed?,False,Your training load has decreased from yesterday. [E9],1,0,True,19.8
+p07,How was my week compared to last week?,False,"Your training load was lower this week compared to last week, as indicated by a weekly total of 810 AU, which is 500 AU less than the week before. [W6]
+Your fatigue level forecast for this morning is 3, which is the same as your average fatigue level over the past 7 days, indicating that your week is about the same as last week. [P1]
+Your readiness to train forecast for this morning is 3, which is about the same as your recent level of 3.0. [P2]",3,0,True,32.4
+p07,Has my mood been lower lately?,False,"Your mood has been about the same as the week before, averaging 3.0 on the self-reported mood scale over the past 7 days. [W9]",1,0,True,20.2
+p07,Are my muscles more sore than usual?,True,I couldn't produce an answer that the data fully supports.,0,2,True,18.8
+p07,Give me a quick summary of today.,False,"You slept about the same as usual last night. [E1]
+Your Fitbit sleep score was 81 points last night, which is about the same as usual. [E2]",2,2,True,31.3
+p07,Why is my readiness forecast low?,False,"Your readiness forecast is low because it's about the same as your recent level, which is 3. [P2]
+Yesterday, you took fewer steps than usual, which is making your readiness to train forecast lower. [D4]
+Your readiness forecast is low because you had lower sleep efficiency last night compared to your usual 28-day baseline. [D5]",3,0,True,22.3
+p07,How accurate is the forecast?,False,"The forecast for fatigue is about 0.42 points off on people the model hasn't seen before, so it's a rough guide. [A1]",1,2,True,33.9
