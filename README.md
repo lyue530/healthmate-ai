@@ -101,7 +101,7 @@ uv run python scripts/build_dataset.py     # daily table, features, data audit
 uv run python scripts/train.py             # leave-one-participant-out evaluation + final models
 uv run python scripts/download_model.py    # Qwen2.5-1.5B-Instruct GGUF
 uv run fastapi run healthmate/api.py --port 8000
-uv run pytest                              # 15 tests: verifier, policy, no future leakage
+uv run pytest                              # 16 tests: verifier, policy, no future leakage
 uv run python eval/run_generation_eval.py  # ablation of the grounding layer (~1 h on 2 CPU cores)
 uv run python eval/run_model_experiments.py  # nested CV, ablation, per-participant, March 2020
 uv run python eval/run_routing_eval.py     # four question sets, rules vs rules + LLM checks
