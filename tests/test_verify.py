@@ -69,3 +69,15 @@ def test_medical_language_caught():
 def test_uncited_free_text_flagged():
     out = check_free_text("You slept 345 minutes. Your fatigue forecast is 2.", pack())
     assert all("no_citation" in c.reasons for c in out)
+
+
+def test_post_audit_level_forecast_not_fresher():
+    p = pack()
+    p.items[1].direction, p.items[1].delta, p.items[1].valence = "same", 0.0, None
+    c = check_claim("Your fatigue forecast is 2, which is normal or fresher than usual.", ["P1"], p)
+    assert "valence_mismatch" in c.reasons
+
+
+def test_post_audit_stage_minutes_are_not_total_sleep():
+    c = check_claim("You slept longer than usual, with 4 fewer minutes of deep sleep.", ["E2"], pack())
+    assert any(r.startswith("citation_not_used") for r in c.reasons)

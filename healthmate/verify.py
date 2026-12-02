@@ -129,6 +129,16 @@ def check_claim(text: str, evidence: list[str], pack: EvidencePack, *, require_c
         v = vals.pop()
         if (v == "better" and badw and not good) or (v == "worse" and good and not badw):
             reasons.append("valence_mismatch")
+    # Added after the blinded audit, which found two error classes the first rules missed:
+    # (a) "fresher than usual" about a forecast that is level with the recent average;
+    if (good or badw) and cited and all(it.direction == "same" for it in cited if it.direction) \
+            and any(it.direction == "same" for it in cited) and re.search(r"\b(than usual|than your|than normal)\b", low):
+        reasons.append("valence_mismatch")
+    # (b) "you slept longer" when the cited fact is about a sleep stage, not total sleep.
+    if re.search(r"\byou slept (longer|shorter|more|less)\b", low) and cited \
+            and not any(it.metric == "sleep_minutes" or "sleep_minutes" in it.metric for it in cited):
+        reasons.append("citation_not_used:sleep_minutes")
+
     # direction (raw higher/lower), ignoring the wellbeing phrases above. For an item
     # described as "about the same", a higher/lower word is only wrong if it
     # contradicts the sign of the actual difference.

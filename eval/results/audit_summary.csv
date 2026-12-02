@@ -1,0 +1,5 @@
+mode,supported,partly,unsupported,wrong,n
+raw,0.0,0.033,0.233,0.733,30
+prompt_only,0.5,0.2,0.067,0.233,30
+constrained,0.5,0.267,0.0,0.233,30
+verified,0.8,0.167,0.0,0.033,30
