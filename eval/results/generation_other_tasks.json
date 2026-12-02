@@ -1,0 +1,18 @@
+{
+  "weekly": {
+    "runs": 8,
+    "first_pass_supported": 0.7948717948717948,
+    "final_sentences": 33,
+    "final_supported": 1.0,
+    "template_share": 0.030303030303030304,
+    "seconds": 33.2375
+  },
+  "previsit": {
+    "runs": 8,
+    "first_pass_supported": 0.75,
+    "final_sentences": 31,
+    "final_supported": 1.0,
+    "template_share": 0.0,
+    "seconds": 35.225
+  }
+}

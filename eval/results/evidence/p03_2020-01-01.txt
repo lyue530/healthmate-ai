@@ -1,0 +1,44 @@
+[P1] Fatigue forecast for this morning: 3 (scale 1-5, 3 = normal, higher = fresher). Your past-7-day average is 3.0, so the forecast is about the same as your recent level.
+[P2] Readiness to train forecast for this morning: 5 (scale 0-10, higher = more ready). Your past-7-day average is 5.0, so the forecast is about the same as your recent level.
+[P3] Sleep quality forecast for this morning: 3 (scale 1-5, 3 = normal, higher = more restful). Your past-7-day average is 3.0, so the forecast is about the same as your recent level.
+[P4] Stress forecast for this morning: 3 (scale 1-5, 3 = normal, higher = more relaxed). Your past-7-day average is 3.0, so the forecast is about the same as your recent level.
+[A1] The fatigue forecast is typically off by 0.42 points on people the model never saw (0.46 for simply repeating the 7-day average), so treat it as a rough guide.
+[A2] The readiness to train forecast is typically off by 1.00 points on people the model never saw (1.01 for simply repeating the 7-day average), so treat it as a rough guide.
+[D1] Fatigue forecast driver: Fitbit sleep score, deviation from personal 28-day baseline (last night vs. prior 28 days) = 1.74 SD, pushing the forecast toward fresher.
+[D2] Fatigue forecast driver: very active minutes (yesterday) = 0 min, pushing the forecast toward more tired.
+[D3] Fatigue forecast driver: REM sleep, deviation from personal 28-day baseline (last night vs. prior 28 days) = 3.33 SD, pushing the forecast toward more tired.
+[D4] Readiness to train forecast driver: Fitbit sleep score, deviation from personal 28-day baseline (last night vs. prior 28 days) = 1.74 SD, pushing the forecast toward more ready.
+[D5] Readiness to train forecast driver: REM sleep, deviation from personal 28-day baseline (last night vs. prior 28 days) = 3.33 SD, pushing the forecast toward less ready.
+[D6] Readiness to train forecast driver: acute:chronic training load ratio (7-day vs. 28-day average load) = 2.33 ratio, pushing the forecast toward less ready.
+[E1] Time asleep (last night): 426 min (7 h 6 min). Your average over the previous 28 nights is 332 min, so this is higher than usual, 94 min more.
+[E2] Fitbit sleep score (last night): 82 points. Your average over the previous 28 nights is 69 points, so this is higher than usual, 13 points higher.
+[E3] Deep sleep (last night): 80 min (1 h 20 min). Your average over the previous 28 nights is 63 min, so this is higher than usual, 17 min more.
+[E4] REM sleep (last night): 126 min (2 h 6 min). Your average over the previous 28 nights is 56 min, so this is higher than usual, 70 min more.
+[E5] Sleep efficiency (last night): 91 %. Your average over the previous 28 nights is 92 %, so this is about the same as usual.
+[E6] Resting heart rate during sleep (last night): 57 bpm. Your average over the previous 28 nights is 58 bpm, so this is about the same as usual.
+[E7] Steps (yesterday): 3,946 steps. Your daily average over the 6 days before that is 4,412 steps, so this is about the same as usual.
+[E8] Very active minutes (yesterday): 0 min.
+[E9] Training load (session RPE x minutes) (yesterday): 0 AU.
+[E10] Daytime resting heart rate (past 7 days, daily average): 57.6 bpm. Your average over the past 28 days is 58.5 bpm, so this is about the same as usual.
+[E11] Training load over the past 7 days is 2.33 times your 28-day average (acute:chronic ratio 2.33), which is well above your usual load (a spike).
+Not available in this person's data: blood pressure, blood glucose, body temperature, heart-rate variability, blood oxygen, medications, medical history, diagnoses.
+
+RAW TABLE GIVEN TO THE 'raw' MODE:
+date,sleep_minutes,sleep_score,deep_minutes,rem_minutes,sleep_efficiency,sleep_rhr,resting_hr,steps,very_active_minutes,training_load,fatigue,readiness,sleep_quality,stress,mood,soreness
+12-19,,,,,,,,6,0,0,,,,,,
+12-20,314,69,75,69,92,60,64,4872,7,0,3,5,3,3,3,3
+12-21,263,59,79,42,96,59,61,8113,0,0,3,5,3,3,3,3
+12-22,194,56,41,18,90,59,60,7278,2,0,3,5,3,3,3,3
+12-23,380,73,41,64,94,58,59,9649,14,0,,,,,,
+12-24,353,76,62,72,92,58,58,10406,16,150,,,,,,
+12-25,355,71,46,44,92,58,58,4936,1,0,3,6,3,3,3,3
+12-26,,,,,,,57,3867,0,0,3,4,3,3,4,2
+12-27,,,,,,,,33,0,0,,,,,,
+12-28,266,62,41,36,92,57,57,5785,0,0,3,5,3,3,3,3
+12-29,494,80,97,86,96,57,59,2207,0,0,,,,,,
+12-30,327,71,60,52,89,58,57,9643,38,210,3,5,3,3,3,3
+12-31,369,71,84,76,88,57,57,3946,0,0,,,,,,
+01-01,426,82,80,126,91,57,56,904,0,0,,,,,,
+
+Self-report scales: fatigue, mood, sleep_quality, soreness, stress 1-5 (higher is better); readiness 0-10. Today's report is not filled in yet.
+Model forecast for today: fatigue=3, readiness=5, sleep_quality=3, stress=3
