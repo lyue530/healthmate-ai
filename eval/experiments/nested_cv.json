@@ -1,0 +1,51 @@
+[
+  {
+    "target":"fatigue",
+    "nested_mae":0.4342723005,
+    "nested_within_rho":0.1953063985,
+    "reported_mae":0.4237089202,
+    "baseline_mae":0.4636150235,
+    "configs_chosen":{
+      "ridge a=300":9,
+      "ridge a=100":4,
+      "lgbm l1":2,
+      "ridge a=30":1
+    }
+  },
+  {
+    "target":"readiness",
+    "nested_mae":1.0328638498,
+    "nested_within_rho":0.2920554626,
+    "reported_mae":0.9988262911,
+    "baseline_mae":1.0082159624,
+    "configs_chosen":{
+      "ridge a=300":13,
+      "ridge a=1000":2,
+      "ridge a=30":1
+    }
+  },
+  {
+    "target":"sleep_quality",
+    "nested_mae":0.4730046948,
+    "nested_within_rho":0.2766962524,
+    "reported_mae":0.4700704225,
+    "baseline_mae":0.5093896714,
+    "configs_chosen":{
+      "lgbm small":11,
+      "ridge a=1000":5
+    }
+  },
+  {
+    "target":"stress",
+    "nested_mae":0.4092777452,
+    "nested_within_rho":0.2319992745,
+    "reported_mae":0.4110393423,
+    "baseline_mae":0.4315913095,
+    "configs_chosen":{
+      "lgbm small":13,
+      "lgbm l1":1,
+      "ridge a=1000":1,
+      "ridge a=300":1
+    }
+  }
+]

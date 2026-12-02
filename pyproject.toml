@@ -17,6 +17,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "matplotlib>=3.11.2",
     "openpyxl>=3.1.5",
     "pytest>=8.3.0",
 ]

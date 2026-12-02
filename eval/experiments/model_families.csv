@@ -1,0 +1,25 @@
+target,model,mae,within_rho
+fatigue,7-day average (baseline),0.4636150234741784,0.10935346737531645
+fatigue,"ridge, anchored (deployed design)",0.42370892018779344,0.19487506164622145
+fatigue,"LightGBM, anchored",0.43896713615023475,0.18249421827122123
+fatigue,"ridge, not anchored",0.41725352112676056,0.21217754490328297
+fatigue,"LightGBM L1 loss, anchored",0.4284037558685446,0.16401118663246245
+fatigue,LightGBM multiclass (ordinal labels),0.4460093896713615,0.22361173348251845
+readiness,7-day average (baseline),1.0082159624413145,0.23021236134846476
+readiness,"ridge, anchored (deployed design)",0.9988262910798122,0.29673689459445446
+readiness,"LightGBM, anchored",1.0199530516431925,0.2904460420417696
+readiness,"ridge, not anchored",1.0375586854460095,0.3168379804988436
+readiness,"LightGBM L1 loss, anchored",1.0158450704225352,0.27171434777848147
+readiness,LightGBM multiclass (ordinal labels),1.1443661971830985,0.2630603207507028
+sleep_quality,7-day average (baseline),0.5093896713615024,0.053707312678462155
+sleep_quality,"ridge, anchored (deployed design)",0.4835680751173709,0.28153046791160685
+sleep_quality,"LightGBM, anchored",0.47007042253521125,0.2988701023691267
+sleep_quality,"ridge, not anchored",0.49471830985915494,0.3100578149143616
+sleep_quality,"LightGBM L1 loss, anchored",0.4753521126760563,0.22626517306294064
+sleep_quality,LightGBM multiclass (ordinal labels),0.4794600938967136,0.3233010600064504
+stress,7-day average (baseline),0.4315913094539049,0.2436626423341456
+stress,"ridge, anchored (deployed design)",0.4163241338813858,0.2552867987791999
+stress,"LightGBM, anchored",0.41103934233705225,0.2387274084034815
+stress,"ridge, not anchored",0.4192601291837933,0.25541764501815273
+stress,"LightGBM L1 loss, anchored",0.41338813857897827,0.21012936002412275
+stress,LightGBM multiclass (ordinal labels),0.42337052260716385,0.2349326920439465
