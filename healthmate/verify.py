@@ -139,6 +139,12 @@ def check_claim(text: str, evidence: list[str], pack: EvidencePack, *, require_c
             and not any(it.metric == "sleep_minutes" or "sleep_minutes" in it.metric for it in cited):
         reasons.append("citation_not_used:sleep_minutes")
 
+    # (c) "than usual" needs a fact that has a usual level to compare with
+    #     (driver items state a value and a push, not a baseline).
+    if cited and all(it.baseline is None and it.direction in (None, "above", "below") and it.kind in ("driver", "measurement")
+                     for it in cited) and re.search(r"\bthan (usual|normal|your average)\b", low):
+        reasons.append("unsupported_comparison")
+
     # direction (raw higher/lower), ignoring the wellbeing phrases above. For an item
     # described as "about the same", a higher/lower word is only wrong if it
     # contradicts the sign of the actual difference.

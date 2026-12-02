@@ -81,3 +81,13 @@ def test_post_audit_level_forecast_not_fresher():
 def test_post_audit_stage_minutes_are_not_total_sleep():
     c = check_claim("You slept longer than usual, with 4 fewer minutes of deep sleep.", ["E2"], pack())
     assert any(r.startswith("citation_not_used") for r in c.reasons)
+
+
+def test_driver_has_no_usual_level():
+    p = pack()
+    p.items.append(Item(id="D1", kind="driver", metric="resting_hr_yesterday", label="daytime resting heart rate",
+                        window="yesterday", value=67.0, unit="bpm", direction="below", about="readiness",
+                        text="Readiness forecast driver: daytime resting heart rate (yesterday) = 67.0 bpm, pushing the forecast toward less ready.",
+                        numbers=_numbers(67.0)))
+    c = check_claim("Your readiness is low because your resting heart rate was lower than usual yesterday.", ["D1"], p)
+    assert "unsupported_comparison" in c.reasons

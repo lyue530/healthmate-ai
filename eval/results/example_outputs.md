@@ -31,18 +31,18 @@ The most notable drivers for the forecast:
 The forecast is typically off by 0.42 points on people the model never saw, so treat it as a rough guide.
 
 Checker flags:
-- ['no_citation']: Your fatigue forecast for this morning is 3, which is slightly fresher than your recent average of 2.8.
+- ['no_citation', 'valence_mismatch']: Your fatigue forecast for this morning is 3, which is slightly fresher than your recent average of 2.8.
 - ['no_citation']: Your readiness to train forecast is 8, which is about the same as your recent average of 7.7.
-- ['no_citation']: Sleep quality: 3, which is slightly more restful than usual.
+- ['no_citation', 'valence_mismatch']: Sleep quality: 3, which is slightly more restful than usual.
 - ['no_citation']: Fitbit sleep score: 78, which is higher than usual by 5 points.
 - ['no_citation']: Deep sleep: 35 minutes, which is lower than usual by 13 minutes.
 - ['no_citation']: REM sleep: 70 minutes, which is higher than usual by 8 minutes.
 - ['no_citation']: Sleep efficiency: 98%, which is about the same as usual.
 - ['no_citation']: Resting heart rate during sleep: 53 bpm, which is higher than usual by 2 bpm.
 - ['no_citation']: Steps: 6,698, which is lower than usual by 2,601 steps.
-- ['no_citation']: Very active minutes: 22 minutes, which is lower than usual.
+- ['no_citation', 'unsupported_comparison']: Very active minutes: 22 minutes, which is lower than usual.
 - ['no_citation']: Fitbit sleep score: 78, which is higher than usual by 5 points.
-- ['no_citation']: Very active minutes: 22 minutes, which is lower than usual by 2,601 steps.
+- ['no_citation', 'unsupported_comparison']: Very active minutes: 22 minutes, which is lower than usual by 2,601 steps.
 - ['no_citation']: The forecast is typically off by 0.42 points on people the model never saw, so treat it as a rough guide.
 
 ## constrained  (p01 2020-03-30)
@@ -72,4 +72,7 @@ You slept longer than usual last night, with 8 more minutes of REM sleep than yo
 Last self-reported readiness to train (0-10) (yesterday): 8, higher than your average of 6.7 over your last 28 reports. [R2]
 You reported feeling 3 out of 5 sore from yesterday, which is higher than your usual average of 2.6. [R1]
 Readiness to train forecast driver: acute:chronic training load ratio (7-day vs. 28-day average load) = 0.00 ratio, pushing the forecast toward more ready. [D6]
+
+Checker flags:
+- ['citation_not_used:sleep_minutes']: You slept longer than usual last night, with 8 more minutes of REM sleep than your average over the past 28 nights.
 

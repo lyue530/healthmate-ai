@@ -89,6 +89,8 @@ def _reason_words(r: str) -> str:
         return "it calls the change good/bad the opposite way from the cited evidence"
     if r == "unsafe_medical_language":
         return "it uses diagnostic or medication language"
+    if r == "unsupported_comparison":
+        return "it compares with 'usual' but the fact gives no usual level"
     if r == "window_mismatch":
         return "it describes a past measurement as today's; say last night / yesterday as the fact does"
     if r.startswith("citation_not_used"):
