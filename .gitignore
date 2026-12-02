@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+# PMData raw files: download with scripts/download_pmdata.py
+data/raw/
+# Local LLM weights (~1.1 GB): download with scripts/download_model.py
+models/
+*.part

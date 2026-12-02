@@ -1,0 +1,70 @@
+{
+  "participants": 16,
+  "date_range": [
+    "2019-11-01",
+    "2020-04-01"
+  ],
+  "raw_wellness_rows": 1747,
+  "raw_srpe_rows": 783,
+  "daily_rows_with_report": 1724,
+  "duplicate_report_days_collapsed": 23,
+  "reports_per_participant": [
+    67,
+    147
+  ],
+  "injury_rows": 225,
+  "injury_nonempty": 77,
+  "injury_nonempty_top": {
+    "p12": 48,
+    "p05": 10,
+    "p15": 6
+  },
+  "missing_files": [
+    "p08/pmsys/injury.csv",
+    "p12/fitbit/lightly_active_minutes.json",
+    "p12/fitbit/resting_heart_rate.json",
+    "p13/fitbit/resting_heart_rate.json"
+  ],
+  "target_distributions": {
+    "fatigue": {
+      "1": 66,
+      "2": 499,
+      "3": 1031,
+      "4": 118,
+      "5": 10
+    },
+    "readiness": {
+      "0": 71,
+      "1": 16,
+      "2": 71,
+      "3": 173,
+      "4": 276,
+      "5": 474,
+      "6": 285,
+      "7": 225,
+      "8": 103,
+      "9": 15,
+      "10": 15
+    },
+    "sleep_quality": {
+      "1": 17,
+      "2": 388,
+      "3": 894,
+      "4": 398,
+      "5": 27
+    },
+    "stress": {
+      "1": 38,
+      "2": 385,
+      "3": 1002,
+      "4": 282,
+      "5": 16
+    }
+  },
+  "modelling_rows": {
+    "fatigue": 1724,
+    "readiness": 1724,
+    "sleep_quality": 1724,
+    "stress": 1723
+  }
+}
