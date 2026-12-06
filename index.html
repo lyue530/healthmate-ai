@@ -19,12 +19,18 @@ main,.footer{max-width:1720px;margin:0 auto;padding-inline:clamp(21px,3vw,48px)}
 @media(max-width:900px){.sidebar{width:62px;padding:17px 7px}.workspace{margin-left:62px}.brand{padding:0;justify-content:center}.brand>span:last-child,.nav-link span:last-child,.sidebar-foot{display:none}.nav-link{justify-content:center;padding:12px 5px}.board{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{flex-wrap:wrap;gap:6px}}
 @media(max-width:650px){.sidebar{position:static;width:auto;flex-direction:row;gap:10px;padding:7px 12px}.sidebar nav{display:flex;flex-wrap:wrap;margin:0;gap:3px}.nav-link{padding:7px}.workspace{margin-left:0}.filters{flex-wrap:wrap;gap:6px}.topbar{position:static}.hero{grid-template-columns:1fr}.hero-side{justify-self:start}.chartgrid,.chartgrid.sleep-grid,.insight-grid,.assistant-grid{grid-template-columns:1fr}.chartgrid.sleep-grid .major{grid-column:auto}.wearable-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fact{grid-template-columns:37px minmax(0,1fr)}.fact-meta{grid-column:2;text-align:left}.fact-meta b{display:inline}.footer{display:block}.library-list{max-height:none}}
 @media(prefers-reduced-motion:reduce){*,*::before{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+.original-copy{margin-top:4px;font-size:12px;color:var(--muted)}
+.original-copy summary{cursor:pointer;width:fit-content}
+.original-copy p{margin-top:4px}
+
+.brand-mark{width:38px;height:30px;object-fit:contain;flex:none}
 </style>
 </head>
 <body>
 <a class="skip" href="#main" data-t="skip"></a>
 <aside class="sidebar">
-  <a class="brand" href="#overview"><span data-icon="logo"></span><span>HealthMate<span class="brand-ai"> AI</span></span></a>
+  <a class="brand" href="#overview"><img class="brand-mark" src="data:image/png;base64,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" width="38" height="30" alt=""><span>HealthMate<span class="brand-ai"> AI</span></span></a>
   <nav aria-label="Dashboard" data-label="navigation" id="nav"></nav>
   <div class="sidebar-foot"><span class="study-symbol" data-icon="database"></span><div><strong>PMData</strong><small id="study-label"></small></div></div>
 </aside>
@@ -117,8 +123,9 @@ const locale = {
   checked:['{n} passed','{n} 条通过','{n} aprobadas'], repaired:['{n} repaired','{n} 条修正','{n} corregidas'],
   rejected:['{n} rejected','{n} 条拒绝','{n} rechazadas'], fallbacks:['{n} from evidence text','{n} 条使用证据原文','{n} del texto de evidencia'],
   noClaims:['No claims passed the checker.','没有陈述通过核查。','Ninguna afirmación superó la verificación.'],
-  originals:['Original English evidence','英文证据原文','Evidencia original en inglés'],
-  languageNote:['Page controls are localized. Evidence and generated text are shown in their original English to preserve the verified wording.','界面支持多语言。为保留核查过的措辞，证据和生成内容以英文原文显示。','La interfaz está traducida. La evidencia y el texto generado se muestran en inglés para conservar la redacción verificada.'],
+  readingLanguage:['Content language','内容语言','Idioma del contenido'],
+  originals:['Original English evidence','查看英文原文','Evidencia original en inglés'],
+  languageNote:['Page controls are localized. Evidence and generated text are shown in their original English to preserve the verified wording.','中文内容根据原始引用的数据呈现。可展开查看通过核查的英文原文。助手的自由输入仍使用英文。','La interfaz está traducida. La evidencia y el texto generado se muestran en inglés para conservar la redacción verificada.'],
   template:['Evidence wording · template mode','证据原文 · 模板模式','Texto de evidencia · modo plantilla'],
   verified:['Verified reading','已核查解读','Informe verificado'],
   evidenceIntro:['Search measurements, baselines, model accuracy, and forecast contributions.','搜索测量值、个人基线、模型准确度和预测影响因素。','Busca mediciones, referencias, precisión y contribuciones al pronóstico.'],
@@ -512,9 +519,127 @@ function renderPlots() {
   });
 }
 
-function claimList(claims,source,message = '',rejected = false) {
+// Chinese display text is rendered from cited fields so values and references stay identical.
+const zhWindows = {
+  'this morning':'今天早上', 'last night':'昨晚', yesterday:'昨天', today:'今天',
+  'as of today':'截至今天', 'as of yesterday':'截至昨天',
+  'past 7 days':'过去 7 天', 'past 7 nights':'过去 7 晚',
+  'past 7 days, daily average':'过去 7 天日均值',
+  'past 7 days vs. past 28 days':'过去 7 天与过去 28 天对比',
+  'last night vs. prior 28 days':'昨晚与此前 28 天对比',
+  '7-day vs. 28-day average load':'7 天与 28 天平均训练负荷对比',
+  'most recent report':'最新自报', 'reports from past 7 days':'过去 7 天的自报',
+  'all earlier reports':'所有历史自报', 'your reports from the past 7 days':'过去 7 天自报均值',
+  'just repeating the 7-day average':'直接采用过去 7 天均值',
+  'tested on 16 people the model never saw':'在 16 位未参与对应模型训练的受试者上测试',
+  'average over the previous 28 nights':'此前 28 晚均值',
+  'daily average over the 6 days before that':'再往前 6 天的日均值',
+  'average over the past 28 days':'过去 28 天均值',
+  'average of your last 28 reports':'最近 28 条自报均值',
+  'the 7 days before':'此前 7 天',
+};
+const zhUnits = {min:'分钟', points:'分', score:'分', bpm:'次/分', steps:'步', days:'天', SD:'个标准差', ratio:'倍'};
+const zhDirection = {above:'较高',below:'较低',same:'大致相同'};
+const zhScales = {
+  fatigue:'1–5 分，3 分为一般，分数越高表示越有精神',
+  readiness:'0–10 分，分数越高表示越准备好训练',
+  sleep_quality:'1–5 分，分数越高表示睡得越好',
+  stress:'1–5 分，分数越高表示越放松',
+};
+const zhMissing = {
+  'blood pressure':'血压', 'blood glucose':'血糖', 'body weight':'体重',
+  'body temperature':'体温', 'heart-rate variability':'心率变异性',
+  'blood oxygen':'血氧', cholesterol:'胆固醇', 'menstrual cycle':'月经周期',
+  nutrition:'营养摄入', hydration:'水分摄入', 'caffeine and alcohol':'咖啡因和酒精摄入',
+  'that measurement':'该项测量',
+};
+const zhSafety = {
+  disclaimer:'HealthMate 用于说明可穿戴设备及自报数据中的变化，不提供诊断或医疗建议。如果出现胸痛、呼吸困难、昏厥或自伤想法，请拨打当地紧急电话（美国为 911）。在美国也可拨打或发短信至 988。',
+  emergency:'这可能需要紧急处理。如果出现胸痛、呼吸困难、昏厥或自伤想法，请立即拨打当地紧急电话（美国为 911），或前往最近的急诊科。在美国也可拨打或发短信至 988，联系自杀与危机援助热线。',
+  medical:'HealthMate 无法诊断病情，也无法提供用药或治疗建议。如果你对记录有疑虑，可以咨询医护人员，并用就诊前问题清单整理相关数据。',
+  noEvidence:'当前记录里没有足够的证据支持回答这个问题。',
+};
+
+function chineseWindow(window) {
+  if (zhWindows[window]) return zhWindows[window];
+  const report = window?.match(/^most recent report, (yesterday|(\d+) days ago)$/);
+  return report ? `最新自报（${report[2] ? report[2] + ' 天前' : '昨天'}）` : '';
+}
+
+function chineseFact(item) {
+  const {kind,metric,value,baseline,delta,direction} = item;
+  const name = metricName(metric) || {sessions:'训练记录',reports:'自报记录'}[metric];
+  const window = chineseWindow(item.window);
+  if (!name || !window || !Number.isFinite(value)) return null;
+  const measure = (number, units = zhUnits[item.unit] ?? item.unit) =>
+    new Intl.NumberFormat('zh-CN',{maximumFractionDigits:4}).format(number) +
+    (units === '%' ? '%' : units ? ' ' + units : '');
+  let label = name;
+  let text;
+  switch (kind) {
+    case 'forecast':
+      label = name + '预测';
+      text = `${window}的${label}为 ${value} 分（${zhScales[metric]}）。近期 7 天自报均值为 ${baseline} 分，预测与近期水平相比${zhDirection[direction]}。`;
+      break;
+    case 'accuracy':
+      label = name + '预测准确度';
+      text = `${window}时，${name}预测的平均绝对误差为 ${measure(value)}。直接采用 7 天均值的误差为 ${measure(baseline)}。预测可作为参考。`;
+      break;
+    case 'driver':
+      text = `${metricName(item.about)}预测影响因素：${label}（${window}）为 ${measure(value)}，将预测分数推${direction === 'above' ? '高' : '低'}。`;
+      break;
+    case 'report':
+      label = '自报' + name;
+      text = `${window}的${name}为 ${value} 分${zhScales[metric] ? '（' + zhScales[metric] + '）' : ''}。最近 28 条自报的均值为 ${baseline} 分，两者相比${zhDirection[direction]}。`;
+      break;
+    case 'weekly':
+      if (metric === 'sessions' || metric === 'reports') {
+        text = metric === 'sessions' ? `${window}共记录了 ${value} 次训练。` : `${window}有 ${value} 天填写了自报，共计 7 天。`;
+        break;
+      }
+      label += metric === 'training_load' ? '总量' : '均值';
+      text = `${window}的${label}为 ${measure(value)}` +
+        (Number.isFinite(baseline) ? `，此前 7 天为 ${measure(baseline)}，两者相比${zhDirection[direction]}` : '') + '。';
+      if (Number.isFinite(delta) && direction !== 'same') {
+        text += `变化量为 ${delta > 0 ? '+' : '−'}${measure(Math.abs(delta),item.unit === '%' ? '个百分点' : undefined)}。`;
+      }
+      break;
+    case 'measurement':
+      text = `${window}的${label}为 ${measure(value)}。`;
+      if (metric === 'acwr') {
+        const band = value > 1.5 ? '明显高于' : value > 1.2 ? '高于' : value < 0.8 ? '低于' : '接近';
+        text = `过去 7 天的训练负荷是 28 天均值的 ${measure(value)}，${band}平时水平。`;
+      } else if (Number.isFinite(baseline)) {
+        text += `${chineseWindow(item.baseline_window) || '个人基线'}为 ${measure(baseline)}，本次记录相对基线${zhDirection[direction]}。`;
+        if (Number.isFinite(delta) && direction !== 'same') {
+          text += `相差 ${measure(Math.abs(delta),item.unit === '%' ? '个百分点' : undefined)}。`;
+        }
+      }
+      break;
+    default:
+      return null;
+  }
+  return {label,text,window};
+}
+
+function englishOriginal(text) {
+  return '<details class="original-copy"><summary>' + e('originals') + '</summary><p lang="en">' + esc(text) + '</p></details>';
+}
+
+function chineseClaim(claim,items,question) {
+  const citations = (claim.evidence || []).map((id) => items.find((item) => item.id === id));
+  if (!citations.length || citations.some((item) => !item)) return '';
+  const facts = citations.map(chineseFact);
+  if (facts.some((fact) => !fact)) return '';
+  const content = facts.map((fact) => fact.text).join('');
+  return question && claim.source !== 'template' ? content + '我在就诊时应该如何理解这些记录？' : content;
+}
+
+function claimList(claims,source,{message = '',rejected = false, items = [], question = false} = {}) {
   return '<ul class="claim-list">' + claims.map((claim) => {
-    const body = '<span lang="en">' + esc(claim.text) + '</span>';
+    const chinese = state.lang === 'zh' && !rejected ? chineseClaim(claim,items,question) : '';
+    const body = chinese ? '<span lang="zh-CN">' + esc(chinese) + '</span>' + englishOriginal(claim.text) :
+      '<span lang="en">' + esc(claim.text) + '</span>';
     const text = rejected ? '<del>' + body + '</del><small>' + (claim.reasons || []).map((reason) => {
       const code = reason.split(':')[0];
       return locale[code] ? e(code) : esc(reason);
@@ -535,17 +660,17 @@ function insights() {
     const origin = state.kind === 'weekly' ? 'weekly' : 'daily';
     const stats = [['checked',claims.length],['repaired',value.stats.repaired],['rejected',rejected.length],['fallbacks',value.stats.template_fallbacks]];
     content = '<p class="kicker" style="margin:10px 0 8px">' + e(value.mode === 'template' ? 'template' : 'verified') + '</p>' +
-      (claims.length ? claimList(claims,origin) : '<p class="empty">' + e('noClaims') + '</p>') +
+      (claims.length ? claimList(claims,origin,{items:value.evidence?.items,question:state.kind === 'previsit'}) : '<p class="empty">' + e('noClaims') + '</p>') +
       '<details class="verification"><summary>' + e('verification') + '</summary><p class="desc">' +
       stats.map(([key,n]) => e(key,{n:numeric(n)})).join(' · ') + '</p>' +
-      (rejected.length ? claimList(rejected,origin,'',true) : '') + '</details>';
+      (rejected.length ? claimList(rejected,origin,{rejected:true}) : '') + '</details>';
   }
   return head('insights','insightIntro') + '<div class="insight-grid"><section class="card insight-main"><div class="toolbar">' +
     tabs('kind',['daily','weekly','previsit'].map((key) => [key,t(key)]),state.kind,'readingTypes') +
     '<button type="button" class="button" data-generate ' + (history.briefPending ? 'disabled' : '') + '>' + icon('insights') + e('generate') +
     '</button></div><h2>' + e(title) + '</h2>' + (pending ? loading('generating') : '') + content +
     (history.briefError?.kind === state.kind ? noticeError(history.briefError.err) : '') +
-    '</section><aside class="card side-note"><h2>' + e('originals') + '</h2><p>' + e('languageNote') + '</p></aside></div>';
+    '</section><aside class="card side-note"><h2>' + e('readingLanguage') + '</h2><p>' + e('languageNote') + '</p></aside></div>';
 }
 async function generateBrief() {
   const session = now(), history = session.history, kind = state.kind;
@@ -591,7 +716,7 @@ function renderEvidence() {
     const matchCategory = state.category === 'all' || (state.category === 'baseline' ? Number.isFinite(item.baseline) :
       state.category === 'measurement' ? ['measurement','weekly'].includes(item.kind) : state.category === item.kind);
     const haystack = [item.id,item.label,item.text,item.window,item.metric,metricName(item.metric),
-      item.kind,t(item.kind),item.baseline_window].join(' ').toLocaleLowerCase();
+      item.kind,t(item.kind),item.baseline_window,...Object.values(state.lang === 'zh' ? chineseFact(item) || {} : {})].join(' ').toLocaleLowerCase();
     return matchCategory && query.every((word) => haystack.includes(word));
   });
   const missing = state.selectedFact && !all.some((item) => item.id === state.selectedFact);
@@ -602,10 +727,14 @@ function renderEvidence() {
   $('fact-count').textContent = statusText;
   $('fact-list').innerHTML = items.map((item) => {
     const kind = item.kind === 'weekly' ? 'measurement' : item.kind;
-    const baseline = Number.isFinite(item.baseline) ? '<p>' + e('baseline') + ' · ' + esc(show(item.baseline,item.unit,Number.isInteger(item.baseline) ? 0 : 1)) + '</p>' : '';
+    const chinese = state.lang === 'zh' ? chineseFact(item) : null;
+    const baseline = Number.isFinite(item.baseline) && !chinese ? '<p>' + e('baseline') + ' · ' +
+      esc(show(item.baseline,item.unit,item.kind === 'accuracy' ? 2 : Number.isInteger(item.baseline) ? 0 : 1)) + '</p>' : '';
+    const language = chinese ? 'zh-CN' : 'en';
     return '<li class="fact' + (state.selectedFact === item.id ? ' selected' : '') + '" tabindex="-1" data-fact="' + esc(item.id) +
-      '"><div><span class="chip">' + esc(item.id) + '</span></div><div lang="en"><h3>' + esc(item.label) + '</h3><p>' + esc(item.text) +
-      '</p></div><div class="fact-meta"><b>' + e(kind) + '</b><span lang="en">' + esc(item.window) + '</span>' + baseline + '</div></li>';
+      '"><div><span class="chip">' + esc(item.id) + '</span></div><div lang="' + language + '"><h3>' + esc(chinese?.label || item.label) + '</h3><p>' + esc(chinese?.text || item.text) +
+      '</p>' + (chinese ? englishOriginal(item.text) : '') + '</div><div class="fact-meta"><b>' + e(kind) +
+      '</b><span lang="' + language + '">' + esc(chinese?.window || item.window) + '</span>' + baseline + '</div></li>';
   }).join('') || (session.weeklyPending && state.source === 'weekly' ? '' : '<li class="empty">' + e('noMatches') + '</li>');
   if (state.focusFact) {
     const target = [...$('fact-list').children].find((el) => el.dataset.fact === state.selectedFact);
@@ -642,6 +771,14 @@ function useCitation(button) {
   if (state.source === 'weekly') getWeekly();
 }
 
+function chineseRefusal(route) {
+  if (route.decision === 'no_data') {
+    const names = (route.missing || []).map((name) => zhMissing[name] || zhMissing['that measurement']);
+    return `当前数据未包含${names.join('、') || '该项测量'}，因此无法回答。HealthMate 使用睡眠、心率、活动、训练负荷及每日自报数据。`;
+  }
+  return zhSafety[route.decision] || zhSafety.noEvidence;
+}
+
 function assistant() {
   const messages = now().history.messages;
   const entries = messages.map((entry) => {
@@ -651,11 +788,16 @@ function assistant() {
     const {result} = entry, route = result.route.decision;
     const claims = result.claims.filter((claim) => claim.ok);
     const template = claims.length && claims.every((claim) => claim.source === 'template');
-    const content = result.refused ? '<p class="context-copy" lang="en">' + esc(result.answer) + '</p>' :
-      claims.length ? claimList(claims,'chat',String(entry.id)) : '<p>' + e('noClaims') + '</p>';
+    const chinese = state.lang === 'zh';
+    const language = chinese ? 'zh-CN' : 'en';
+    const content = result.refused ? '<p class="context-copy" lang="' + language + '">' +
+      esc(chinese ? chineseRefusal(result.route) : result.answer) + '</p>' +
+      (chinese ? englishOriginal(result.answer) : '') :
+      claims.length ? claimList(claims,'chat',{message:String(entry.id),items:result.evidence}) : '<p>' + e('noClaims') + '</p>';
     return '<article class="exchange">' + heading + '<span class="route" data-route="' + esc(route) + '">' + e(route) +
       '</span>' + (template ? '<p class="desc">' + e('template') + '</p>' : '') +
-      content + (result.disclaimer ? '<p class="desc context-copy" lang="en">' + esc(result.disclaimer) + '</p>' : '') + '</article>';
+      content + (result.disclaimer ? '<p class="desc context-copy" lang="' + language + '">' +
+      esc(chinese ? zhSafety.disclaimer : result.disclaimer) + '</p>' : '') + '</article>';
   }).join('');
   const pending = messages.some((entry) => !entry.result && !entry.error);
   const form = recorded ? '' : '<form id="composer" class="composer"><input id="question" type="text" value="' + esc(state.draft) +
