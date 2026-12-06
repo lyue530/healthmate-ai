@@ -1,228 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>HealthMate AI</title>
-<style>
-  :root {
-    --ink: #1d2523; --muted: #5f6b68; --line: #dde4e1; --bg: #f6f8f7; --card: #ffffff;
-    --accent: #1f6b5c; --accent-soft: #e6f0ed; --warn: #a4452c; --warn-soft: #f8e9e4; --ok: #2f7a4a;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 15px/1.5 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); }
-  header { display: flex; align-items: center; gap: 16px; padding: 14px 28px; background: var(--card); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-  header h1 { font-size: 18px; margin: 0 12px 0 0; letter-spacing: .2px; }
-  header h1 span { color: var(--accent); }
-  label { font-size: 13px; color: var(--muted); }
-  select, input[type=date], input[type=text] { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
-  button { font: inherit; padding: 7px 14px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
-  button.ghost { background: #fff; color: var(--accent); }
-  button:disabled { opacity: .5; cursor: progress; }
-  main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; padding: 20px 28px 40px; max-width: 1400px; margin: 0 auto; }
-  @media (max-width: 980px) { main { grid-template-columns: 1fr; } }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 20px; }
-  .card h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin: 0 0 12px; font-weight: 600; }
-  .forecasts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  .fc { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
-  .fc .name { font-size: 13px; color: var(--muted); }
-  .fc .val { font-size: 28px; font-weight: 650; color: var(--accent); }
-  .fc .val small { font-size: 13px; color: var(--muted); font-weight: 400; }
-  .fc .sub { font-size: 12px; color: var(--muted); }
-  .chart svg { width: 100%; height: 190px; display: block; }
-  .legend { font-size: 12px; color: var(--muted); display: flex; gap: 14px; margin-top: 4px; }
-  .legend i { display: inline-block; width: 10px; height: 3px; vertical-align: middle; margin-right: 4px; }
-  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-  .claim { padding: 8px 10px; border-left: 3px solid var(--ok); background: #fbfcfb; margin: 6px 0; border-radius: 0 6px 6px 0; }
-  .claim.bad { border-left-color: var(--warn); background: var(--warn-soft); text-decoration: line-through; color: #7a5a50; }
-  .claim .why { display: block; text-decoration: none; font-size: 12px; color: var(--warn); }
-  .chip { display: inline-block; font-size: 11px; font-weight: 600; padding: 0 6px; margin-left: 4px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); cursor: pointer; }
-  .chip.tmpl { background: #eee; color: #666; }
-  .meta { font-size: 12px; color: var(--muted); margin-top: 8px; }
-  details summary { cursor: pointer; font-size: 13px; color: var(--muted); margin-top: 8px; }
-  .ev { font-size: 13px; padding: 5px 8px; border-radius: 5px; margin: 2px 0; }
-  .ev b { color: var(--accent); margin-right: 6px; }
-  .ev.hl { background: #fff3c4; }
-  .chatlog .q { font-weight: 600; margin-top: 12px; }
-  .chatlog .a { white-space: pre-wrap; }
-  .refused { color: var(--warn); }
-  .disclaimer { font-size: 12px; color: var(--muted); margin-top: 10px; }
-  .spinner { font-size: 13px; color: var(--muted); }
-  .spinner:not(:empty)::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px;
-    border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -1px; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  @media (max-width: 640px) {
-    header { padding: 12px 16px; } main { padding: 14px 12px 32px; gap: 12px; }
-    .forecasts { grid-template-columns: repeat(2, 1fr); } .card { padding: 14px; }
-    .chart svg { height: 150px; }
-  }
-  @media (prefers-reduced-motion: reduce) { .spinner::before { animation: none; } }
-  footer { max-width: 1400px; margin: 0 auto; padding: 0 28px 28px; font-size: 12px; color: var(--muted); }
-  .route { display: inline-block; font-size: 11px; padding: 0 6px; border-radius: 10px; background: #eef1f0; color: var(--muted); }
-</style>
+<link rel="stylesheet" href="/assets/wellness.css">
 </head>
 <body>
-<header>
-  <h1>Health<span>Mate</span> AI</h1>
-  <label>Participant <select id="pid"></select></label>
-  <label>Day <input type="date" id="date"></label>
-  <span class="spinner" id="status"></span>
-</header>
-<main>
-  <section>
-    <div class="card">
-      <h2>This morning's forecast</h2>
-      <div class="forecasts" id="forecasts"></div>
-      <div class="meta">Forecasts come from a model trained without this participant. "Reported" is what they actually entered that morning.</div>
+<a class="skip" href="#main" data-t="skip"></a>
+<aside class="sidebar">
+  <a class="brand" href="#overview"><span data-icon="logo"></span><span>HealthMate<span class="brand-ai"> AI</span></span></a>
+  <nav aria-label="Dashboard" data-label="navigation" id="nav"></nav>
+  <div class="sidebar-foot"><span class="study-symbol" data-icon="database"></span><div><strong>PMData</strong><small id="study-label"></small></div></div>
+</aside>
+<div class="workspace">
+  <header class="topbar">
+    <div class="context-name"><span class="context-mark"></span><span id="context-label"></span></div>
+    <div class="filters">
+      <label><span data-t="participant"></span><select id="participant" disabled></select></label>
+      <label><span data-t="reportDate"></span><select id="report-date" disabled></select></label>
+      <label class="language"><span data-icon="globe"></span><select id="language" data-label="language"><option value="en">English</option><option value="zh">简体中文</option><option value="es">Español</option></select></label>
     </div>
-    <div class="card chart">
-      <h2>Last 28 days</h2>
-      <svg id="chart" viewBox="0 0 700 190" preserveAspectRatio="none"></svg>
-      <div class="legend"><span><i style="background:#1f6b5c"></i>time asleep (h)</span><span><i style="background:#c27c2c"></i>reported fatigue (1-5, higher = fresher)</span></div>
-    </div>
-    <div class="card">
-      <h2>Grounded readings</h2>
-      <div class="actions">
-        <button data-kind="daily">Daily brief</button>
-        <button data-kind="weekly" class="ghost">Weekly summary</button>
-        <button data-kind="previsit" class="ghost">Pre-visit questions</button>
-      </div>
-      <div id="brief"><div class="meta">Each sentence carries the evidence it came from. Click a chip to highlight the evidence. Sentences the fact checker rejected are shown struck through.</div></div>
-    </div>
-  </section>
-  <section>
-    <div class="card">
-      <h2>Ask about your data</h2>
-      <form id="chatform" style="display:flex; gap:8px">
-        <input type="text" id="question" placeholder="How did I sleep last night?" style="flex:1" aria-label="Question about your data">
-        <button>Ask</button>
-      </form>
-      <div class="chatlog" id="chatlog"></div>
-    </div>
-    <div class="card">
-      <h2>Evidence pack</h2>
-      <div id="evidence"></div>
-    </div>
-  </section>
-</main>
-<footer>HealthMate describes patterns in wearable and self-report data from the PMData study (16 participants, 2019-2020). It does not diagnose or give medical advice. If you have chest pain, trouble breathing, fainting or thoughts of harming yourself, call your local emergency number (911 in the US) or call or text 988.</footer>
-<script>
-const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
-let participants = [];
-
-async function api(path, body) {
-  const opt = body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : {};
-  const r = await fetch(path, opt);
-  if (!r.ok) throw new Error((await r.json()).detail || r.statusText);
-  return r.json();
-}
-function busy(msg) { $("status").textContent = msg || ""; document.querySelectorAll("button").forEach(b => b.disabled = !!msg); }
-
-async function init() {
-  participants = await api("/participants");
-  $("pid").innerHTML = participants.map(p => `<option>${p.pid}</option>`).join("");
-  $("pid").value = "p05";
-  $("pid").onchange = () => { setDate(); load(); };
-  $("date").onchange = load;
-  setDate(); load();
-}
-function setDate() {
-  const p = participants.find(x => x.pid === $("pid").value);
-  $("date").min = p.first_forecast_date; $("date").max = p.last_forecast_date; $("date").value = p.default_date;
-}
-const pid = () => $("pid").value, day = () => $("date").value;
-
-async function load() {
-  busy("Loading…");
-  try {
-    const [fc, days, ev] = await Promise.all([
-      api(`/participants/${pid()}/forecast?date=${day()}`),
-      api(`/participants/${pid()}/days?end=${day()}&n=28`),
-      api(`/participants/${pid()}/evidence?date=${day()}`),
-    ]);
-    renderForecasts(fc); renderChart(days); renderEvidence(ev.items);
-    $("brief").innerHTML = '<div class="meta">Choose a reading above. Generation runs on a local 1.5B model on the CPU and takes about 30–60 seconds.</div>';
-  } catch (e) { $("forecasts").textContent = e.message; }
-  busy();
-}
-
-function renderForecasts(fc) {
-  const names = {fatigue: "Fatigue", readiness: "Readiness", sleep_quality: "Sleep quality", stress: "Stress"};
-  $("forecasts").innerHTML = Object.entries(fc.forecasts).map(([t, p]) => `
-    <div class="fc"><div class="name">${names[t]} <span class="sub">(${p.scale})</span></div>
-    <div class="val">${p.prediction_rounded} <small>forecast</small></div>
-    <div class="sub">7-day avg ${p.recent_average.toFixed(1)} · reported ${p.actual ?? "–"}</div></div>`).join("");
-}
-
-function renderChart(rows) {
-  const W = 700, H = 190, pad = 28, n = rows.length;
-  const x = (i) => pad + i * (W - 2 * pad) / Math.max(1, n - 1);
-  const line = (vals, lo, hi, color) => {
-    let d = "", pen = false;
-    vals.forEach((v, i) => {
-      if (v == null) { pen = false; return; }
-      const y = H - pad - (v - lo) / (hi - lo) * (H - 2 * pad);
-      d += (pen ? "L" : "M") + x(i).toFixed(1) + "," + y.toFixed(1); pen = true;
-    });
-    const dots = vals.map((v, i) => v == null ? "" :
-      `<circle cx="${x(i)}" cy="${H - pad - (v - lo) / (hi - lo) * (H - 2 * pad)}" r="2.4" fill="${color}"/>`).join("");
-    return `<path d="${d}" fill="none" stroke="${color}" stroke-width="2"/>${dots}`;
-  };
-  const sleep = rows.map(r => r.sleep_minutes == null ? null : r.sleep_minutes / 60);
-  const fat = rows.map(r => r.fatigue);
-  const grid = [0, .25, .5, .75, 1].map(f => `<line x1="${pad}" x2="${W - pad}" y1="${pad + f * (H - 2 * pad)}" y2="${pad + f * (H - 2 * pad)}" stroke="#eef1f0"/>`).join("");
-  const labels = rows.map((r, i) => i % 7 === 0 || i === n - 1 ? `<text x="${x(i)}" y="${H - 8}" font-size="10" fill="#8a9592" text-anchor="middle">${r.date.slice(5)}</text>` : "").join("");
-  $("chart").innerHTML = grid + line(sleep, 3, 10, "#1f6b5c") + line(fat, 1, 5, "#c27c2c") + labels +
-    `<text x="4" y="${pad}" font-size="10" fill="#1f6b5c">10h</text><text x="4" y="${H - pad}" font-size="10" fill="#1f6b5c">3h</text>` +
-    `<text x="${W - 4}" y="${pad}" font-size="10" fill="#c27c2c" text-anchor="end">5</text><text x="${W - 4}" y="${H - pad}" font-size="10" fill="#c27c2c" text-anchor="end">1</text>`;
-}
-
-function renderEvidence(items) {
-  $("evidence").innerHTML = items.map(i => `<div class="ev" id="ev-${i.id}"><b>${i.id}</b>${esc(i.text)}</div>`).join("");
-}
-function highlight(id) {
-  document.querySelectorAll(".ev.hl").forEach(e => e.classList.remove("hl"));
-  const el = $("ev-" + id); if (el) { el.classList.add("hl"); el.scrollIntoView({block: "nearest", behavior: "smooth"}); }
-}
-function claimHTML(c) {
-  const chips = c.evidence.map(e => `<span class="chip ${c.source === "template" ? "tmpl" : ""}" onclick="highlight('${e}')">${e}</span>`).join("");
-  const why = c.ok ? "" : `<span class="why">rejected: ${esc(c.reasons.join(", "))}</span>`;
-  return `<div class="claim ${c.ok ? "" : "bad"}">${esc(c.text)}${chips}${why}</div>`;
-}
-
-document.querySelectorAll("[data-kind]").forEach(b => b.onclick = async () => {
-  const kind = b.dataset.kind;
-  busy("Generating " + kind + "…");
-  try {
-    if (kind === "weekly") renderEvidence((await api(`/participants/${pid()}/evidence?date=${day()}&kind=weekly`)).items);
-    else renderEvidence((await api(`/participants/${pid()}/evidence?date=${day()}`)).items);
-    const r = await api("/brief", {pid: pid(), date: day(), kind});
-    const kept = r.claims.filter(c => c.ok).map(claimHTML).join("");
-    const rej = (r.rejected || []).map(claimHTML).join("");
-    $("brief").innerHTML = kept +
-      (rej ? `<details><summary>${r.rejected.length} sentence(s) rejected by the fact checker</summary>${rej}</details>` : "") +
-      `<div class="meta">${r.stats.passed} verified sentences · ${r.stats.repaired} repaired · ${r.stats.template_fallbacks} from evidence text · ${r.seconds}s</div>` +
-      `<div class="disclaimer">${esc(r.disclaimer)}</div>`;
-  } catch (e) { $("brief").textContent = e.message; }
-  busy();
-});
-
-$("chatform").onsubmit = async (e) => {
-  e.preventDefault();
-  const q = $("question").value.trim(); if (!q) return;
-  busy("Thinking…");
-  const log = $("chatlog");
-  try {
-    const r = await api("/chat", {pid: pid(), date: day(), question: q});
-    const body = r.refused ? `<div class="a refused">${esc(r.answer)}</div>` : r.claims.map(claimHTML).join("");
-    const routeName = {answer: "answered from your data", medical: "declined: medical", emergency: "urgent help", no_data: "not in your data"}[r.route.decision];
-    log.innerHTML = `<div class="q">${esc(q)}</div>${body}<div class="meta"><span class="route">${routeName}</span>${r.seconds ? " · " + r.seconds + "s" : ""}</div>` + log.innerHTML;
-    $("question").value = "";
-  } catch (err) { log.innerHTML = `<div class="refused">${esc(err.message)}</div>` + log.innerHTML; }
-  busy();
-};
-init();
-</script>
+  </header>
+  <main id="main" tabindex="-1">
+    <div id="status" role="status" hidden></div>
+    <div id="view"></div>
+  </main>
+  <footer class="footer"><span data-t="research"></span><a href="https://osf.io/vx4bk/" target="_blank" rel="noopener noreferrer">PMData ↗</a></footer>
+</div>
+<script src="/assets/locale.js"></script>
+<script src="/assets/wellness.js"></script>
 </body>
 </html>
