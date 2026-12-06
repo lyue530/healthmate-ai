@@ -45,6 +45,19 @@ def test_wrong_valence_on_fatigue_scale_caught():
     assert "valence_mismatch" in c.reasons
 
 
+def test_forecast_scale_key_is_not_a_baseline_comparison():
+    p = pack()
+    item = p.items[1]
+    item.value, item.baseline, item.delta = 3, 3.2, -0.2
+    item.direction, item.valence = "same", None
+    item.numbers = _numbers(3, 3.2, -0.2, 1, 5, 3) + [7.0]
+    explanation = ("Fatigue forecast for this morning: 3 (scale 1-5, 3 = normal, higher = fresher). "
+                   "Your past-7-day average is 3.2, so the forecast is about the same as your recent level.")
+    assert check_claim(explanation, ["P1"], p).ok
+    contradiction = explanation.replace("about the same as", "higher than")
+    assert "direction_mismatch" in check_claim(contradiction, ["P1"], p).reasons
+
+
 def test_metric_confusion_caught():
     # cites deep sleep but talks about total sleep
     c = check_claim("You slept 4 minutes less than usual.", ["E2"], pack())
