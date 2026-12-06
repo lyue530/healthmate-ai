@@ -21,6 +21,7 @@ import re
 from dataclasses import dataclass, field
 
 from .evidence import EvidencePack, Item
+from .features import TARGET_META
 
 NUM_RE = re.compile(r"(?<![\w.])[-+]?\d{1,3}(?:,\d{3})+(?:\.\d+)?|(?<![\w.])[-+]?\d+(?:\.\d+)?")
 CITE_RE = re.compile(r"\[(?:[A-Z]\d+(?:,\s*)?)+\]")
@@ -124,7 +125,14 @@ def check_claim(text: str, evidence: list[str], pack: EvidencePack, *, require_c
 
     # valence (good/bad wording)
     vals = {it.valence for it in cited if it.valence}
-    good, badw = _has_any(low, GOOD_PHRASES), _has_any(low, BAD_PHRASES)
+    comparison = low
+    # The documented scale key does not assert a change from the baseline.
+    for it in cited:
+        if it.kind == "forecast" and it.metric in TARGET_META:
+            meta = TARGET_META[it.metric]
+            key = re.escape(f"{meta['scale']}, {meta['note']}".lower())
+            comparison = re.sub(r"\((?:scale )?" + key + r"\)", "", comparison)
+    good, badw = _has_any(comparison, GOOD_PHRASES), _has_any(comparison, BAD_PHRASES)
     if len(vals) == 1:
         v = vals.pop()
         if (v == "better" and badw and not good) or (v == "worse" and good and not badw):
@@ -155,7 +163,7 @@ def check_claim(text: str, evidence: list[str], pack: EvidencePack, *, require_c
             return "above" if it.delta > 0 else "below"
         return None
     dirs = {eff(it) for it in cited if it.kind != "driver" and eff(it)}
-    plain = _strip(low, GOOD_PHRASES + BAD_PHRASES)
+    plain = _strip(comparison, GOOD_PHRASES + BAD_PHRASES)
     up, down = _has_any(plain, UP_WORDS), _has_any(plain, DOWN_WORDS)
     if len(dirs) == 1 and (up != down):
         d = dirs.pop()

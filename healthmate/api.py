@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+from datetime import date as calendar_date
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
@@ -16,10 +17,11 @@ from typing import Literal
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from .evidence import daily_pack, weekly_pack
-from .features import TARGET_META
+from .features import FEATURE_META, TARGET_META
 from .generate import DISCLAIMER, Generator
 from .store import ROOT, DataStore
 from .verify import check_claim
@@ -34,6 +36,7 @@ app = FastAPI(
     ),
 )
 STATIC = Path(__file__).parent / "static"
+app.mount("/assets", StaticFiles(directory=STATIC), name="assets")
 
 
 @lru_cache
@@ -59,10 +62,20 @@ def _pid(pid: str) -> str:
     return pid
 
 
+def _parse_date(value: str) -> pd.Timestamp:
+    try:
+        day = calendar_date.fromisoformat(value)
+        if day.isoformat() != value:
+            raise ValueError("non-canonical date")
+        return pd.Timestamp(day)
+    except ValueError:
+        raise HTTPException(422, "Use a calendar date in YYYY-MM-DD format.") from None
+
+
 def _date(pid: str, date: str | None) -> pd.Timestamp:
     if date is None:
         return store().default_date(pid)
-    ts = pd.Timestamp(date)
+    ts = _parse_date(date)
     if ts not in set(store().forecast_dates(pid)):
         raise HTTPException(404, f"no forecastable data for {pid} on {date}")
     return ts
@@ -121,15 +134,16 @@ def participants():
         dates = s.forecast_dates(p)
         out.append({"pid": p, "first_forecast_date": str(min(dates).date()),
                     "last_forecast_date": str(max(dates).date()),
-                    "default_date": str(s.default_date(p).date()), "forecast_days": len(dates)})
+                    "default_date": str(s.default_date(p).date()), "forecast_days": len(dates),
+                    "forecast_dates": [str(d.date()) for d in sorted(dates)]})
     return out
 
 
 @app.get("/participants/{pid}/days")
 def days(pid: str, end: str | None = None, n: int = Query(28, ge=1, le=200)):
     d = store().days(_pid(pid))
-    if end:
-        d = d[d["date"] <= pd.Timestamp(end)]
+    if end is not None:
+        d = d[d["date"] <= _parse_date(end)]
     return _clean(d.tail(n))
 
 
@@ -141,7 +155,11 @@ def forecast(pid: str, date: str | None = None):
         p["scale"] = TARGET_META[t]["scale"]
         p["meaning"] = TARGET_META[t]["note"]
         top = sorted(p["contributions"].items(), key=lambda kv: -abs(kv[1]["contribution"]))[:6]
-        p["top_contributions"] = dict(top)
+        p["top_contributions"] = {
+            key: {**value, **{field: FEATURE_META[key][field]
+                              for field in ("label", "unit", "window")}}
+            for key, value in top
+        }
         del p["contributions"]
     return {"pid": pid, "date": str(ts.date()),
             "note": "For PMData participants the model used was trained without this person.",
@@ -169,8 +187,13 @@ def brief(req: BriefRequest):
 def chat(req: ChatRequest):
     ts = _date(_pid(req.pid), req.date)
     s = store()
-    return generator().answer(daily_pack(s, req.pid, ts, all_reports=True), req.question,
-                              weekly_pack(s, req.pid, ts))
+    daily = daily_pack(s, req.pid, ts, all_reports=True)
+    weekly = weekly_pack(s, req.pid, ts)
+    result = generator().answer(daily, req.question, weekly)
+    cited = {item_id for claim in result["claims"] for item_id in claim["evidence"]}
+    items = daily.to_dict()["items"] + weekly.to_dict()["items"]
+    result["evidence"] = [item for item in items if item["id"] in cited]
+    return result
 
 
 @app.post("/verify")
